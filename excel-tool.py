@@ -26,8 +26,9 @@ def exit_btn():
     window.destroy()
 
 def browse_files():
-    file_fqdn = filedialog.askopenfilename(initialdir='/', title='Select a file', filetypes=(('Excel files', '*.xls*')))
-    return file_fqdn
+    file_fqdn = filedialog.askopenfilename(initialdir='/', title='Select a file', filetypes=(("Excel files", "*.xls*"),))
+    file_path_var.set(file_fqdn)
+    file_browse_en.configure(textvariable=file_path_var)
 
 
 window = ttkb.Window(themename='sandstone')
@@ -51,9 +52,16 @@ btn_exit.place(x=20, y=250, width=70)
 btn_go = ttkb.Button(window, text='GO!', style='success', command=change_links)
 btn_go.place(x=700, y=250, width=70)
 
+file_browse_lbl = ttkb.Label(window, text='Chosen file:')
+file_browse_lbl.place(x=20, y=45)
+
+file_browse_en = ttkb.Entry(window, textvariable=file_browse_lbl)
+file_browse_en.configure(state='readonly')
+file_browse_en.place(x=100, y=42, width=500)
+
 
 btn_browse = ttkb.Button(window, text='Browse Files', command=browse_files)
-btn_browse.place(x=600, y=40, width=120)
+btn_browse.place(x=650, y=41, width=120)
 
 
 
